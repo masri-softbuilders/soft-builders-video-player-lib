@@ -1,7 +1,7 @@
 {
   "name": "soft-builders-video-player",
   "description": "Standalon video player component",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -9,11 +9,11 @@
     "dist/styles/tailwind.css"
   ],
   "scripts": {
-    "build:css": "npx postcss src/styles/tailwind.css -o dist/styles/tailwind.css && npx postcss src/components/Slider/style.css -o dist/components/Slider/style.css && npx postcss src/components/VideoPlayerComponent/style/style.css -o dist/components/VideoPlayerComponent/style/style.css",
-    "build:css:watch": "npx postcss src/styles/tailwind.css -o dist/styles/tailwind.css --watch && npx postcss src/components/Slider/style.css -o dist/components/Slider/style.css --watch && npx postcss src/components/VideoPlayerComponent/style/style.css -o dist/components/VideoPlayerComponent/style/style.css --watch",
-    "build": "npm run build:css && tsc",
-    "build:watch": "tsc --watch",
-    "start": "concurrently \"npm run build:css:watch\" \"npm run build:watch\""
+    "build:css": "node init && npx postcss src/styles/tailwind.css -o dist/styles/tailwind.css && npx postcss src/components/Slider/style.css -o dist/components/Slider/style.css && npx postcss src/components/VideoPlayerComponent/style/style.css -o dist/components/VideoPlayerComponent/style/style.css",
+    "build:css:watch": "node init && npx postcss src/styles/tailwind.css -o dist/styles/tailwind.css --watch && npx postcss src/components/Slider/style.css -o dist/components/Slider/style.css --watch && npx postcss src/components/VideoPlayerComponent/style/style.css -o dist/components/VideoPlayerComponent/style/style.css --watch",
+    "build": "node init && npm run build:css && tsc",
+    "build:watch": "node init && tsc --watch",
+    "start": "node init && concurrently \"npm run build:css:watch\" \"npm run build:watch\""
   },
   "keywords": [],
   "author": "",
